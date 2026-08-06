@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusNest Student Registration - Create your free account to search and book student accommodations in Nagpur.">
+  <title>Student Registration | CampusNest Nagpur</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-house-chimney-window"></i>
+        <span>Campus</span>Nest
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm">Student Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+
+      <button class="hamburger" aria-label="Toggle navigation menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="nav-overlay"></div>
+  <aside class="mobile-nav">
+    <div>
+      <div class="mobile-nav-header">
+        <a href="index.html" class="logo">
+          <i class="fa-solid fa-house-chimney-window"></i>
+          <span>Campus</span>Nest
+        </a>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="login.html" class="btn btn-secondary btn-block">Student Login</a>
+      <a href="register.html" class="btn btn-primary btn-block">Register</a>
+    </div>
+  </aside>
+
+  <!-- MAIN AUTH PAGE SECTION -->
+  <main class="auth-page">
+    <div class="auth-card auth-card-lg">
+      <div class="auth-header">
+        <a href="index.html" class="logo">
+          <i class="fa-solid fa-house-chimney-window"></i>
+          <span>Campus</span>Nest
+        </a>
+        <h2>Create Student Account</h2>
+        <p>Sign up to explore verified PGs and hostels in Nagpur</p>
+      </div>
+
+      <form id="student-register-form">
+        <div class="form-grid">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="reg-fullname">Full Name</label>
+            <div class="input-icon-wrap">
+              <input type="text" id="reg-fullname" class="form-control" placeholder="e.g. Rahul Sharma" required>
+              <i class="fa-solid fa-user input-icon"></i>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="reg-email">College Email Address</label>
+            <div class="input-icon-wrap">
+              <input type="email" id="reg-email" class="form-control" placeholder="rahul@vnit.ac.in" required>
+              <i class="fa-solid fa-envelope input-icon"></i>
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group">
+            <label for="reg-phone">Phone Number</label>
+            <div class="input-icon-wrap">
+              <input type="tel" id="reg-phone" class="form-control" placeholder="10-digit mobile number" required>
+              <i class="fa-solid fa-phone input-icon"></i>
+            </div>
+          </div>
+
+          <!-- College Name -->
+          <div class="form-group">
+            <label for="reg-college">Select Your College</label>
+            <div class="select-wrapper">
+              <select id="reg-college" class="form-control" style="padding-left: 2.6rem;" required>
+                <option value="" disabled selected>Choose College</option>
+                <option value="VNIT Nagpur">VNIT Nagpur</option>
+                <option value="RCOEM Nagpur">RCOEM Nagpur</option>
+                <option value="YCCE Nagpur">YCCE Nagpur</option>
+                <option value="JD College of Engineering">JD College of Engineering</option>
+                <option value="Other Nagpur College">Other Nagpur College</option>
+              </select>
+              <i class="fa-solid fa-graduation-cap input-icon" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-light);"></i>
+            </div>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group" style="grid-column: 1/-1;">
+            <label>Gender</label>
+            <div style="display: flex; gap: 2rem; margin-top: 0.5rem;">
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 400;">
+                <input type="radio" name="reg-gender" value="Male" checked> Male
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 400;">
+                <input type="radio" name="reg-gender" value="Female"> Female
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 400;">
+                <input type="radio" name="reg-gender" value="Other"> Other
+              </label>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <div class="input-icon-wrap">
+              <input type="password" id="register-password" class="form-control" placeholder="At least 6 characters" required>
+              <i class="fa-solid fa-lock input-icon"></i>
+              <i class="fa-regular fa-eye toggle-password" data-target="register-password"></i>
+            </div>
+            <!-- Password Strength Meter -->
+            <div class="strength-meter">
+              <div class="strength-bar"></div>
+            </div>
+            <span class="strength-text"></span>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <div class="input-icon-wrap">
+              <input type="password" id="reg-confirm-password" class="form-control" placeholder="Re-enter password" required>
+              <i class="fa-solid fa-lock input-icon"></i>
+              <i class="fa-regular fa-eye toggle-password" data-target="reg-confirm-password"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions Checkbox -->
+        <div class="form-group" style="margin-top: 0.5rem;">
+          <label class="remember-me" style="font-size: 0.85rem;">
+            <input type="checkbox" id="reg-terms" required> I agree to the <a href="#" style="color: var(--primary-blue); margin: 0 4px;">Terms of Service</a> and <a href="#" style="color: var(--primary-blue); margin-left: 4px;">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Register Submit Button -->
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
+          Create CampusNest Account
+        </button>
+
+        <div class="auth-footer-text">
+          Already have an account? <a href="login.html">Login Here</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

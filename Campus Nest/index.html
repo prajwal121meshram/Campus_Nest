@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusNest - Find verified, safe, and affordable student hostels and PG accommodations near VNIT, RCOEM, YCCE, and JD College in Nagpur, Maharashtra.">
+  <meta name="keywords" content="Nagpur student accommodation, PG in Nagpur, Hostels near VNIT, RCOEM rooms, YCCE student stay, CampusNest">
+  <title>CampusNest | Student Accommodation in Nagpur</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-house-chimney-window"></i>
+        <span>Campus</span>Nest
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm">Student Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Owner Login</a>
+      </div>
+
+      <button class="hamburger" aria-label="Toggle navigation menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="nav-overlay"></div>
+  <aside class="mobile-nav">
+    <div>
+      <div class="mobile-nav-header">
+        <a href="index.html" class="logo">
+          <i class="fa-solid fa-house-chimney-window"></i>
+          <span>Campus</span>Nest
+        </a>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="login.html" class="btn btn-secondary btn-block">Student Login</a>
+      <a href="register.html" class="btn btn-primary btn-block">Register / Owner Login</a>
+    </div>
+  </aside>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-location-dot"></i> #1 Accommodation Platform in Nagpur
+      </div>
+      <h1>Find Your Perfect Student <span>Accommodation in Nagpur</span></h1>
+      <p class="hero-subtitle">Safe • Verified • Affordable Rooms & PGs Near Your College Campus</p>
+
+      <div class="hero-buttons">
+        <a href="#search" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-magnifying-glass"></i> Search Rooms
+        </a>
+        <a href="register.html" class="btn btn-outline-white btn-lg">
+          <i class="fa-solid fa-plus-circle"></i> List Your Property
+        </a>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Verified Rooms</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">Verified Owners</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2000+</div>
+          <div class="stat-label">Happy Students</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH SECTION -->
+  <section id="search" class="search-section">
+    <div class="container">
+      <div class="search-card">
+        <form class="search-form">
+          <!-- College Field -->
+          <div class="search-field">
+            <label for="search-college"><i class="fa-solid fa-graduation-cap"></i> Select College</label>
+            <div class="select-wrapper">
+              <select id="search-college" class="search-select">
+                <option value="all">All Colleges in Nagpur</option>
+                <option value="VNIT">VNIT Nagpur</option>
+                <option value="RCOEM">RCOEM Nagpur</option>
+                <option value="YCCE">YCCE Nagpur</option>
+                <option value="JD">JD College of Engineering</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Budget Field -->
+          <div class="search-field">
+            <label for="search-budget"><i class="fa-solid fa-indian-rupee-sign"></i> Monthly Budget</label>
+            <div class="select-wrapper">
+              <select id="search-budget" class="search-select">
+                <option value="all">Any Budget</option>
+                <option value="2000">Up to ₹2,000</option>
+                <option value="4000">Up to ₹4,000</option>
+                <option value="6000">Up to ₹6,000</option>
+                <option value="8000">Up to ₹8,000+</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Room Type Field -->
+          <div class="search-field">
+            <label for="search-type"><i class="fa-solid fa-bed"></i> Room Type</label>
+            <div class="select-wrapper">
+              <select id="search-type" class="search-select">
+                <option value="all">All Room Types</option>
+                <option value="Single">Single Occupancy</option>
+                <option value="Double">Double Sharing</option>
+                <option value="Triple">Triple Sharing</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Gender Field -->
+          <div class="search-field">
+            <label for="search-gender"><i class="fa-solid fa-user-group"></i> Preferred Gender</label>
+            <div class="select-wrapper">
+              <select id="search-gender" class="search-select">
+                <option value="all">Any Gender</option>
+                <option value="Boys">Boys PG / Hostel</option>
+                <option value="Girls">Girls PG / Hostel</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Search Button -->
+          <button type="submit" class="btn btn-primary search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED ROOMS SECTION -->
+  <section class="rooms-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge-pill"><i class="fa-solid fa-fire"></i> Top Rated</span>
+        <h2>Featured Accommodations in Nagpur</h2>
+        <p>Explore handpicked, campus-verified PGs and hostels with transparent pricing and top student amenities.</p>
+      </div>
+
+      <div class="rooms-grid">
+        <!-- Room Card 1 -->
+        <div class="room-card" data-room-id="room-1">
+          <div class="room-image-wrap">
+            <img src="assets/images/room-1.jpg" alt="ABC Student PG Nagpur" loading="lazy">
+            <button class="wishlist-btn" data-room-id="room-1" aria-label="Add to wishlist">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <div class="room-badges">
+              <span class="badge badge-verified"><i class="fa-solid fa-circle-check"></i> Verified</span>
+              <span class="badge badge-gender">Boys PG</span>
+            </div>
+          </div>
+          <div class="room-content">
+            <div class="room-header">
+              <h3 class="room-title">ABC Student PG</h3>
+              <div class="room-rating">
+                <i class="fa-solid fa-star"></i>
+                <span>4.8</span>
+              </div>
+            </div>
+            <div class="room-location">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bajaj Nagar, Nagpur</span>
+            </div>
+            <div class="room-distance">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>0.5 km from VNIT Nagpur</span>
+            </div>
+            <div class="room-facilities">
+              <span class="facility-item"><i class="fa-solid fa-wifi"></i> Free Wifi</span>
+              <span class="facility-item"><i class="fa-solid fa-utensils"></i> 3 Meals</span>
+              <span class="facility-item"><i class="fa-solid fa-snowflake"></i> AC Available</span>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">
+                <span class="price-amount">₹5,000</span>
+                <span class="price-period">per month</span>
+              </div>
+              <button class="btn btn-primary btn-sm open-detail-btn" data-room-id="room-1">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Card 2 -->
+        <div class="room-card" data-room-id="room-2">
+          <div class="room-image-wrap">
+            <img src="assets/images/room-2.jpg" alt="Sai Residency Nagpur" loading="lazy">
+            <button class="wishlist-btn" data-room-id="room-2" aria-label="Add to wishlist">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <div class="room-badges">
+              <span class="badge badge-verified"><i class="fa-solid fa-circle-check"></i> Verified</span>
+              <span class="badge badge-gender">Girls PG</span>
+            </div>
+          </div>
+          <div class="room-content">
+            <div class="room-header">
+              <h3 class="room-title">Sai Residency</h3>
+              <div class="room-rating">
+                <i class="fa-solid fa-star"></i>
+                <span>4.9</span>
+              </div>
+            </div>
+            <div class="room-location">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Katol Road, Nagpur</span>
+            </div>
+            <div class="room-distance">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>0.8 km from RCOEM Nagpur</span>
+            </div>
+            <div class="room-facilities">
+              <span class="facility-item"><i class="fa-solid fa-shield-halved"></i> 24x7 Security</span>
+              <span class="facility-item"><i class="fa-solid fa-square-parking"></i> Parking</span>
+              <span class="facility-item"><i class="fa-solid fa-bolt"></i> Power Backup</span>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">
+                <span class="price-amount">₹7,000</span>
+                <span class="price-period">per month</span>
+              </div>
+              <button class="btn btn-primary btn-sm open-detail-btn" data-room-id="room-2">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Card 3 -->
+        <div class="room-card" data-room-id="room-3">
+          <div class="room-image-wrap">
+            <img src="assets/images/room-3.jpg" alt="Shree Hostel Nagpur" loading="lazy">
+            <button class="wishlist-btn" data-room-id="room-3" aria-label="Add to wishlist">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <div class="room-badges">
+              <span class="badge badge-verified"><i class="fa-solid fa-circle-check"></i> Verified</span>
+              <span class="badge badge-gender">Boys Hostel</span>
+            </div>
+          </div>
+          <div class="room-content">
+            <div class="room-header">
+              <h3 class="room-title">Shree Hostel</h3>
+              <div class="room-rating">
+                <i class="fa-solid fa-star"></i>
+                <span>4.6</span>
+              </div>
+            </div>
+            <div class="room-location">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Wanadongri, Nagpur</span>
+            </div>
+            <div class="room-distance">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>1.2 km from YCCE Nagpur</span>
+            </div>
+            <div class="room-facilities">
+              <span class="facility-item"><i class="fa-solid fa-utensils"></i> Mess Facility</span>
+              <span class="facility-item"><i class="fa-solid fa-bottle-water"></i> RO Water</span>
+              <span class="facility-item"><i class="fa-solid fa-video"></i> CCTV Surveillance</span>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">
+                <span class="price-amount">₹3,500</span>
+                <span class="price-period">per month</span>
+              </div>
+              <button class="btn btn-primary btn-sm open-detail-btn" data-room-id="room-3">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Card 4 -->
+        <div class="room-card" data-room-id="room-4">
+          <div class="room-image-wrap">
+            <img src="assets/images/room-4.jpg" alt="Student Nest Accommodation Nagpur" loading="lazy">
+            <button class="wishlist-btn" data-room-id="room-4" aria-label="Add to wishlist">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <div class="room-badges">
+              <span class="badge badge-verified"><i class="fa-solid fa-circle-check"></i> Verified</span>
+              <span class="badge badge-gender">Boys PG</span>
+            </div>
+          </div>
+          <div class="room-content">
+            <div class="room-header">
+              <h3 class="room-title">Student Nest</h3>
+              <div class="room-rating">
+                <i class="fa-solid fa-star"></i>
+                <span>4.7</span>
+              </div>
+            </div>
+            <div class="room-location">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Khandala Road, Nagpur</span>
+            </div>
+            <div class="room-distance">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>1.5 km from JD College</span>
+            </div>
+            <div class="room-facilities">
+              <span class="facility-item"><i class="fa-solid fa-wifi"></i> High-Speed Wifi</span>
+              <span class="facility-item"><i class="fa-solid fa-book-open"></i> Study Room</span>
+              <span class="facility-item"><i class="fa-solid fa-shower"></i> Hot Water</span>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">
+                <span class="price-amount">₹1,800</span>
+                <span class="price-period">per month</span>
+              </div>
+              <button class="btn btn-primary btn-sm open-detail-btn" data-room-id="room-4">
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 3.5rem;">
+        <a href="rooms.html" class="btn btn-secondary btn-lg">
+          View All Accommodations <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE CAMPUSNEST SECTION -->
+  <section id="about" class="features-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge-pill"><i class="fa-solid fa-star"></i> Why CampusNest</span>
+        <h2>Built Specifically for Engineering & College Students</h2>
+        <p>Everything you need for a comfortable, secure, and hassle-free student living experience in Nagpur.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature Card 1 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+          <h3 class="feature-title">Verified Owners</h3>
+          <p class="feature-desc">Every PG, hostel, and owner on CampusNest undergo background verification and physical inspection before listing.</p>
+        </div>
+
+        <!-- Feature Card 2 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-wallet"></i></div>
+          <h3 class="feature-title">Affordable Pricing</h3>
+          <p class="feature-desc">Direct owner listings with zero hidden charges or broker commissions. Budget-friendly options starting from ₹1,800/month.</p>
+        </div>
+
+        <!-- Feature Card 3 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3 class="feature-title">Google Maps Integration</h3>
+          <p class="feature-desc">Easily estimate daily walking/commute distance to VNIT, RCOEM, YCCE, and JD College of Engineering campuses.</p>
+        </div>
+
+        <!-- Feature Card 4 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-comments"></i></div>
+          <h3 class="feature-title">Student Reviews</h3>
+          <p class="feature-desc">Authentic ratings, food quality feedback, and genuine stay reviews written by actual senior students.</p>
+        </div>
+
+        <!-- Feature Card 5 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3 class="feature-title">24×7 Support</h3>
+          <p class="feature-desc">Our dedicated student support team in Nagpur is always available to resolve maintenance, rent, or relocation queries.</p>
+        </div>
+
+        <!-- Feature Card 6 -->
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+          <h3 class="feature-title">Safe & Secure</h3>
+          <p class="feature-desc">Dedicated filters for CCTV surveillance, biometric security, warden oversight, and safe girl student accommodations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge-pill"><i class="fa-solid fa-quote-left"></i> Student Stories</span>
+        <h2>What Students Say About CampusNest</h2>
+        <p>Real experiences from engineering and degree college students staying across Nagpur.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Finding a good PG near VNIT was stressful until I discovered CampusNest. I booked ABC PG within 20 minutes with zero broker fees!"</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">AP</div>
+            <div class="author-info">
+              <h4>Aman Patel</h4>
+              <p>B.Tech Computer Engineering, VNIT Nagpur</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"As a female student moving to Nagpur for college, safety was my priority. The verified girls hostel listings on CampusNest gave my parents complete peace of mind."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">RD</div>
+            <div class="author-info">
+              <h4>Riya Deshmukh</h4>
+              <p>IT Student, RCOEM Nagpur</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div>
+            <div class="testimonial-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"The college distance calculator and food review tags were spot on! Found a budget room near YCCE for ₹3500 with great mess food."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">SK</div>
+            <div class="author-info">
+              <h4>Saurabh Kulkarni</h4>
+              <p>Mechanical Engineering, YCCE Nagpur</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="container cta-content">
+      <h2>Ready to Find Your Room in Nagpur?</h2>
+      <p>Join 2,000+ students who found their ideal, verified accommodation on CampusNest.</p>
+      <div class="cta-buttons">
+        <a href="rooms.html" class="btn btn-primary btn-lg">Explore Rooms</a>
+        <a href="register.html" class="btn btn-outline-white btn-lg">Register Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <i class="fa-solid fa-house-chimney-window"></i>
+            <span>Campus</span>Nest
+          </a>
+          <p>Nagpur's premier AI-assisted student housing platform. Connecting college students with safe, verified, and affordable PG & hostel owners.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Browse Rooms</a>
+            <a href="#about">Why CampusNest</a>
+            <a href="login.html">Student Login</a>
+            <a href="register.html">List Your Property</a>
+          </div>
+        </div>
+
+        <!-- Campuses covered -->
+        <div class="footer-column">
+          <h4>Nagpur Campuses</h4>
+          <div class="footer-links">
+            <a href="rooms.html?college=VNIT">VNIT Nagpur</a>
+            <a href="rooms.html?college=RCOEM">RCOEM Nagpur</a>
+            <a href="rooms.html?college=YCCE">YCCE Nagpur</a>
+            <a href="rooms.html?college=JD">JD College of Engineering</a>
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="footer-column">
+          <h4>Contact Us</h4>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>IT Park Road, Gayatri Nagar, Nagpur, Maharashtra 440022</span>
+            </div>
+            <div class="contact-info-item">
+              <i class="fa-solid fa-envelope"></i>
+              <span>support@campusnest.in</span>
+            </div>
+            <div class="contact-info-item">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 712 234 5678</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CampusNest Nagpur. All rights reserved. Designed for Student Convenience.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

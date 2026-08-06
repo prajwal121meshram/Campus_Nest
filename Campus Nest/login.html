@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusNest Student Login - Access your saved PGs, student dashboard, and room bookings in Nagpur.">
+  <title>Student Login | CampusNest Nagpur</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-house-chimney-window"></i>
+        <span>Campus</span>Nest
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary btn-sm">Student Login</a>
+        <a href="register.html" class="btn btn-secondary btn-sm">Register</a>
+      </div>
+
+      <button class="hamburger" aria-label="Toggle navigation menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="nav-overlay"></div>
+  <aside class="mobile-nav">
+    <div>
+      <div class="mobile-nav-header">
+        <a href="index.html" class="logo">
+          <i class="fa-solid fa-house-chimney-window"></i>
+          <span>Campus</span>Nest
+        </a>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="login.html" class="btn btn-primary btn-block">Student Login</a>
+      <a href="register.html" class="btn btn-secondary btn-block">Register</a>
+    </div>
+  </aside>
+
+  <!-- MAIN AUTH PAGE SECTION -->
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="index.html" class="logo">
+          <i class="fa-solid fa-house-chimney-window"></i>
+          <span>Campus</span>Nest
+        </a>
+        <h2>Student Login</h2>
+        <p>Enter your credentials to access your account</p>
+      </div>
+
+      <form id="student-login-form">
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <div class="input-icon-wrap">
+            <input type="email" id="login-email" class="form-control" placeholder="student@college.edu.in" required>
+            <i class="fa-solid fa-envelope input-icon"></i>
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-icon-wrap">
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+            <i class="fa-solid fa-lock input-icon"></i>
+            <i class="fa-regular fa-eye toggle-password" data-target="login-password"></i>
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" id="remember-me"> Remember Me
+          </label>
+          <a href="#" class="forgot-link" onclick="showToast('Password reset link sent to your registered email.', 'info'); return false;">Forgot Password?</a>
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+          Login to CampusNest
+        </button>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span>OR</span>
+        </div>
+
+        <!-- Google OAuth Button -->
+        <button type="button" class="btn btn-google btn-block" onclick="showToast('Google Sign-In initialized...', 'info')">
+          <svg width="18" height="18" viewBox="0 0 18 18" style="margin-right: 0.5rem; vertical-align: middle;">
+            <path fill="#4285F4" d="M17.64 9.2c0-.74-.06-1.28-.19-1.84H9v3.34h4.96c-.1.83-.64 2.08-1.84 2.92l-1.8-1.39v2.85h2.95c1.72-1.58 2.73-3.92 2.73-6.88z"/>
+            <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.85-2.2c-.76.53-1.78.9-3.11.9-2.38 0-4.4-1.57-5.12-3.74H.97v2.28C2.45 16.03 5.49 18 9 18z"/>
+            <path fill="#FBBC05" d="M3.88 10.78A5.54 5.54 0 0 1 3.58 9c0-.62.11-1.22.3-1.78V4.94H.97A8.99 8.99 0 0 0 0 9c0 1.45.35 2.82.97 4.06l2.91-2.28z"/>
+            <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0 5.49 0 2.45 1.97.97 4.94l2.91 2.28c.72-2.17 2.74-3.64 5.12-3.64z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-footer-text">
+          Don't have an account? <a href="register.html">Create Account</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

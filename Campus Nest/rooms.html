@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse verified student PGs and hostels near VNIT, RCOEM, YCCE, and JD College in Nagpur. Filter by budget, occupancy, and gender.">
+  <title>Browse Rooms & PGs | CampusNest Nagpur</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-house-chimney-window"></i>
+        <span>Campus</span>Nest
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link active">Rooms</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm">Student Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Owner Login</a>
+      </div>
+
+      <button class="hamburger" aria-label="Toggle navigation menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="nav-overlay"></div>
+  <aside class="mobile-nav">
+    <div>
+      <div class="mobile-nav-header">
+        <a href="index.html" class="logo">
+          <i class="fa-solid fa-house-chimney-window"></i>
+          <span>Campus</span>Nest
+        </a>
+        <button class="mobile-nav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="login.html" class="btn btn-secondary btn-block">Student Login</a>
+      <a href="register.html" class="btn btn-primary btn-block">Register</a>
+    </div>
+  </aside>
+
+  <!-- PAGE HEADER -->
+  <section style="background: var(--dark-navy); color: #ffffff; padding: 7rem 0 3rem 0;">
+    <div class="container" style="text-align: center;">
+      <h1 style="font-size: 2.25rem; font-weight: 700; margin-bottom: 0.5rem;">Explore Accommodations in Nagpur</h1>
+      <p style="color: #94a3b8; font-size: 1rem;">Filter verified student PGs and hostels by campus proximity and budget</p>
+    </div>
+  </section>
+
+  <!-- CATALOG & FILTER SECTION -->
+  <section style="padding: 3rem 0 6rem 0;">
+    <div class="container">
+      <div class="catalog-layout">
+        <!-- Sidebar Filter -->
+        <aside class="filter-sidebar">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--dark-navy);"><i class="fa-solid fa-filter" style="color: var(--primary-blue);"></i> Filters</h3>
+            <button style="background: none; color: var(--primary-blue); font-size: 0.85rem; font-weight: 600; cursor: pointer;" onclick="location.reload()">Reset All</button>
+          </div>
+
+          <!-- Target College -->
+          <div class="filter-group">
+            <h4>Select College</h4>
+            <select id="sidebar-college" class="search-select" style="font-size: 0.875rem;" onchange="applySidebarFilters()">
+              <option value="all">All Campuses</option>
+              <option value="VNIT">VNIT Nagpur</option>
+              <option value="RCOEM">RCOEM Nagpur</option>
+              <option value="YCCE">YCCE Nagpur</option>
+              <option value="JD">JD College of Engineering</option>
+            </select>
+          </div>
+
+          <!-- Max Budget -->
+          <div class="filter-group">
+            <h4>Max Monthly Rent</h4>
+            <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem;">
+              <span>₹1,800</span>
+              <span id="budget-val" style="color: var(--primary-blue);">₹8,000</span>
+            </div>
+            <input type="range" id="sidebar-budget" min="1800" max="8000" step="500" value="8000" style="width: 100%; accent-color: var(--primary-blue);" oninput="document.getElementById('budget-val').textContent = '₹' + parseInt(this.value).toLocaleString('en-IN'); applySidebarFilters();">
+          </div>
+
+          <!-- Gender Preferred -->
+          <div class="filter-group">
+            <h4>Preferred Gender</h4>
+            <label class="checkbox-label"><input type="checkbox" name="gender-filter" value="Boys" checked onchange="applySidebarFilters()"> Boys PG / Hostel</label>
+            <label class="checkbox-label"><input type="checkbox" name="gender-filter" value="Girls" checked onchange="applySidebarFilters()"> Girls PG / Hostel</label>
+          </div>
+
+          <!-- Occupancy Type -->
+          <div class="filter-group">
+            <h4>Room Sharing</h4>
+            <label class="checkbox-label"><input type="checkbox" name="type-filter" value="Single" checked onchange="applySidebarFilters()"> Single Room</label>
+            <label class="checkbox-label"><input type="checkbox" name="type-filter" value="Double" checked onchange="applySidebarFilters()"> Double Sharing</label>
+            <label class="checkbox-label"><input type="checkbox" name="type-filter" value="Triple" checked onchange="applySidebarFilters()"> Triple Sharing</label>
+          </div>
+
+          <!-- Amenities -->
+          <div class="filter-group">
+            <h4>Amenities</h4>
+            <label class="checkbox-label"><input type="checkbox" checked> High-Speed Wifi</label>
+            <label class="checkbox-label"><input type="checkbox" checked> Mess / Food Included</label>
+            <label class="checkbox-label"><input type="checkbox"> AC Room</label>
+            <label class="checkbox-label"><input type="checkbox"> Attached Washroom</label>
+          </div>
+        </aside>
+
+        <!-- Room Listing Grid -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; background: var(--bg-white); padding: 1rem 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+            <div style="font-size: 0.95rem; color: var(--text-muted);">
+              Showing <strong id="room-count" style="color: var(--dark-navy);">4</strong> properties in Nagpur
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;">
+              <span style="color: var(--text-muted);">Sort By:</span>
+              <select style="background: var(--bg-light); border: 1px solid var(--border-light); padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); font-weight: 500;" onchange="showToast('Sorted properties successfully', 'info')">
+                <option value="featured">Featured First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="rating">Highest Rated</option>
+                <option value="distance">Nearest to Campus</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rooms-grid" id="catalog-grid">
+            <!-- Populated via script.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 CampusNest Nagpur. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Trigger initial sidebar render
+      applySidebarFilters();
+    });
+
+    function applySidebarFilters() {
+      const college = document.getElementById('sidebar-college').value;
+      const maxBudget = parseInt(document.getElementById('sidebar-budget').value, 10);
+      
+      const genderBoxes = Array.from(document.querySelectorAll('input[name="gender-filter"]:checked')).map(cb => cb.value);
+      const typeBoxes = Array.from(document.querySelectorAll('input[name="type-filter"]:checked')).map(cb => cb.value);
+
+      const catalogGrid = document.getElementById('catalog-grid');
+      if (!catalogGrid) return;
+
+      const filtered = sampleRoomsData.filter(room => {
+        if (college !== 'all' && !room.college.toLowerCase().includes(college.toLowerCase())) return false;
+        if (room.price > maxBudget) return false;
+        if (genderBoxes.length > 0 && !genderBoxes.includes(room.gender)) return false;
+        if (typeBoxes.length > 0 && !typeBoxes.includes(room.type)) return false;
+        return true;
+      });
+
+      document.getElementById('room-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border-light);">
+            <i class="fa-solid fa-folder-open" style="font-size: 3rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+            <h3 style="font-size: 1.25rem; color: var(--dark-navy);">No Matching Accommodations</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Try increasing your budget or unchecking filters.</p>
+          </div>
+        `;
+        return;
+      }
+
+      renderRoomCards(filtered, catalogGrid);
+    }
+  </script>
+</body>
+</html>
